@@ -139,6 +139,7 @@ export const zh_CN = {
   GAME_VERSION_INVALID: "游戏版本无效",
   GAME_VERSION_UNREADABLE:
     "无法读取已安装的游戏版本。您可能需要修复或更新游戏文件。",
+  GAME_VERSION: "游戏版本：",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "应用推荐设置",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "推荐设置已应用！",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC: "请关闭并重启 Yaagl 以应用更改。",
@@ -151,4 +152,8 @@ export const zh_CN = {
   SETUP_CUSTOM: "自定义设置",
   SETUP_CONTINUE: "继续并安装",
   FORCE_CLOSE: "强制关闭",
+  SETTING_DXMT_MAX_FRAMERATE: "自定义显示器刷新率 (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "如果高刷屏幕下帧率受限（如 144Hz 屏幕被锁 48 FPS），请启用并输入您的显示器刷新率（例如 144）。",
+  SETTING_GAME_CONTROLLER_FIX: "游戏手柄修复（可能不适用于所有手柄）",
 };

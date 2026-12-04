@@ -35,9 +35,11 @@ import type { Github } from "../github";
 import { createClient as createGenshinOsClient } from "../clients/hk4eos";
 import { createClient as createHsrOsClient } from "../clients/hkrpgos";
 import { createClient as createZzzOsClient } from "../clients/napos";
+import { createClient as createPpOsClient } from "../clients/hygos";
 import genshinFallbackIcon from "../assets/Nahida.cr.png";
 import hsrFallbackIcon from "../icons/March7th.cr.png";
 import zzzFallbackIcon from "../icons/ZZZ_Bang.cr.png";
+import ppFallbackIcon from "../icons/Paimon.cr.png";
 import {
   createHoyoplayTaskQueueState,
   humanDuration,
@@ -77,7 +79,7 @@ import {
   type HoyoplayRenderer,
 } from "./hoyoplay-wine";
 
-type HoyoplayGameId = "genshin" | "hsr" | "zzz";
+type HoyoplayGameId = "genshin" | "hsr" | "zzz" | "pp";
 
 export type HoyoplayGameSpec = {
   id: HoyoplayGameId;
@@ -151,6 +153,15 @@ export const DEFAULT_HOYOPLAY_GAME_SPECS: HoyoplayGameSpec[] = [
     fallbackIcon: zzzFallbackIcon,
     fpsSupported: false,
     createClient: createZzzOsClient,
+  },
+  {
+    id: "pp",
+    biz: "hyg_global",
+    namespace: "hppp",
+    title: "Petit Planet",
+    fallbackIcon: ppFallbackIcon,
+    fpsSupported: false,
+    createClient: createPpOsClient,
   },
 ];
 

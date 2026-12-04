@@ -146,6 +146,7 @@ export const ko_KR: typeof zh_CN = {
   GAME_VERSION_INVALID: "잘못된 게임 버전",
   GAME_VERSION_UNREADABLE:
     "설치된 게임 버전을 읽지 못했습니다. 게임 파일을 복구하거나 업데이트해야 할 수 있습니다.",
+  GAME_VERSION: "게임 버전: ",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "권장 설정 적용",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "권장 설정이 적용되었습니다!",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC:
@@ -159,4 +160,9 @@ export const ko_KR: typeof zh_CN = {
   SETUP_CUSTOM: "사용자 지정 설정",
   SETUP_CONTINUE: "계속",
   FORCE_CLOSE: "강제 종료",
+  SETTING_DXMT_MAX_FRAMERATE: "사용자 지정 모니터 주사율 (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "FPS가 60 미만으로 제한되는 경우(예: 144Hz 모니터에서 48 FPS 고정), 이 옵션을 켜고 모니터의 주사율(예: 144)을 입력하세요.",
+  SETTING_GAME_CONTROLLER_FIX:
+    "게임 컨트롤러 오류 수정 (일부 컨트롤러에서는 작동하지 않을 수 있음)",
 };

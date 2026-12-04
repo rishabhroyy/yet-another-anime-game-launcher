@@ -146,6 +146,7 @@ export const ja_JP: typeof zh_CN = {
   GAME_VERSION_INVALID: "無効なゲームバージョン",
   GAME_VERSION_UNREADABLE:
     "インストールされているゲームのバージョンを読み取れませんでした。ゲームファイルを修復または更新する必要があるかもしれません。",
+  GAME_VERSION: "ゲームバージョン：",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "推奨設定を適用",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "推奨設定が適用されました！",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC:
@@ -160,4 +161,9 @@ export const ja_JP: typeof zh_CN = {
   SETUP_CUSTOM: "カスタム設定",
   SETUP_CONTINUE: "続行",
   FORCE_CLOSE: "強制終了",
+  SETTING_DXMT_MAX_FRAMERATE: "カスタムモニターリフレッシュレート (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "FPSが60未満に制限される場合（144Hzモニターで48FPSになるなど）、有効にしてモニターのリフレッシュレート（例：144）を入力してください。",
+  SETTING_GAME_CONTROLLER_FIX:
+    "ゲームコントローラーの修正（すべてのコントローラーで動作するとは限りません）",
 };
