@@ -144,6 +144,7 @@ export const vi_VN: typeof zh_CN = {
   GAME_VERSION_INVALID: "Phiên bản trò chơi không hợp lệ",
   GAME_VERSION_UNREADABLE:
     "Không thể đọc phiên bản trò chơi đã cài đặt. Bạn có thể cần sửa chữa hoặc cập nhật tệp trò chơi của mình.",
+  GAME_VERSION: "Phiên bản trò chơi: ",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "Áp dụng Cài đặt Đề xuất",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "Đã áp dụng cài đặt đề xuất!",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC:
@@ -158,4 +159,9 @@ export const vi_VN: typeof zh_CN = {
   SETUP_CUSTOM: "Cài đặt tùy chỉnh",
   SETUP_CONTINUE: "Tiếp tục",
   FORCE_CLOSE: "Buộc đóng",
+  SETTING_DXMT_MAX_FRAMERATE: "Tùy chỉnh tần số quét màn hình (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "Bật và nhập tần số quét màn hình của bạn (ví dụ: 144 cho màn hình 144Hz) nếu FPS bị giới hạn dưới 60.",
+  SETTING_GAME_CONTROLLER_FIX:
+    "Sửa lỗi tay cầm chơi game (có thể không hoạt động với mọi tay cầm)",
 };

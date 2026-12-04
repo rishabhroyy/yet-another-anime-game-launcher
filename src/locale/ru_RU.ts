@@ -146,6 +146,7 @@ export const ru_RU: typeof zh_CN = {
   GAME_VERSION_INVALID: "Неверная версия игры",
   GAME_VERSION_UNREADABLE:
     "Не удалось прочитать установленную версию игры. Возможно, вам потребуется восстановить или обновить файлы игры.",
+  GAME_VERSION: "Версия игры: ",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "Применить рекомендуемые настройки",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "Рекомендуемые настройки применены!",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC:
@@ -159,4 +160,10 @@ export const ru_RU: typeof zh_CN = {
   SETUP_CUSTOM: "Пользовательские настройки",
   SETUP_CONTINUE: "Продолжить",
   FORCE_CLOSE: "Принудительно закрыть",
+  SETTING_DXMT_MAX_FRAMERATE:
+    "Пользовательская частота обновления монитора (Гц)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "Включите и введите частоту обновления монитора (например, 144 для 144Гц дисплея), если FPS ограничен ниже 60.",
+  SETTING_GAME_CONTROLLER_FIX:
+    "Исправление геймпада (может работать не со всеми контроллерами)",
 };

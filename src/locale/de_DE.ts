@@ -146,6 +146,7 @@ export const de_DE: typeof zh_CN = {
   GAME_VERSION_INVALID: "Ungültige Spielversion",
   GAME_VERSION_UNREADABLE:
     "Die installierte Spielversion konnte nicht gelesen werden. Möglicherweise müssen Sie Ihre Spieldateien reparieren oder aktualisieren.",
+  GAME_VERSION: "Spielversion: ",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "Empfohlene Einstellungen anwenden",
   SETTING_RECOMMENDED_SETTINGS_APPLIED: "Empfohlene Einstellungen angewendet!",
   SETTING_RECOMMENDED_SETTINGS_APPLIED_DESC:
@@ -160,4 +161,10 @@ export const de_DE: typeof zh_CN = {
   SETUP_CUSTOM: "Benutzerdefinierte Einstellungen",
   SETUP_CONTINUE: "Weiter",
   FORCE_CLOSE: "Beenden erzwingen",
+  SETTING_DXMT_MAX_FRAMERATE:
+    "Benutzerdefinierte Monitor-Bildwiederholfrequenz (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "Aktivieren und geben Sie die Bildwiederholfrequenz Ihres Monitors ein (z. B. 144 für ein 144Hz-Display), falls Ihre FPS unter 60 begrenzt sind.",
+  SETTING_GAME_CONTROLLER_FIX:
+    "Gamecontroller-Fix (funktioniert möglicherweise nicht mit allen Controllern)",
 };

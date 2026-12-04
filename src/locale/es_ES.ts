@@ -145,6 +145,7 @@ export const es_ES: typeof zh_CN = {
   GAME_VERSION_INVALID: "Versión del juego inválida",
   GAME_VERSION_UNREADABLE:
     "No se pudo leer la versión del juego instalada. Es posible que deba reparar o actualizar los archivos del juego.",
+  GAME_VERSION: "Versión del juego: ",
   SETTING_APPLY_RECOMMENDED_SETTINGS: "Aplicar configuraciones recomendadas",
   SETTING_RECOMMENDED_SETTINGS_APPLIED:
     "¡Configuraciones recomendadas aplicadas!",
@@ -160,4 +161,9 @@ export const es_ES: typeof zh_CN = {
   SETUP_CUSTOM: "Configuración personalizada",
   SETUP_CONTINUE: "Continuar",
   FORCE_CLOSE: "Forzar cierre",
+  SETTING_DXMT_MAX_FRAMERATE: "Tasa de refresco del monitor personalizada (Hz)",
+  SETTING_DXMT_MAX_FRAMERATE_DESC:
+    "Activa e introduce la tasa de refresco de tu monitor (p. ej., 144 para una pantalla de 144Hz) si tus FPS están limitados por debajo de 60.",
+  SETTING_GAME_CONTROLLER_FIX:
+    "Corrección de mando de juego (puede no funcionar con todos los mandos)",
 };

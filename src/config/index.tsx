@@ -40,11 +40,13 @@ import { createMetalHUDConfig } from "./metal-hud";
 import { createGameInstallDirConfig } from "./game-install-dir";
 import { createRetinaConfig } from "./retina";
 import { createLeftCmdConfig } from "./left-cmd";
+import { createGameControllerFixConfig } from "./game-controller-fix";
 import { createWineDistroConfig } from "./wine-distribution";
 import { createD3D12 } from "./d3d12";
+import { createMaxFrameRateConfig } from "./max-framerate";
 import createLocaleConfig from "./ui-locale";
 import createFPSUnlock from "./fps-unlock";
-import { exec2, getKeyOrDefault, resolve, setKey } from "../utils";
+import { exec2, exit, getKeyOrDefault, resolve, setKey } from "../utils";
 import { createSignal, For, JSXElement, Show } from "solid-js";
 import createReShade from "./reshade";
 import { createProxyEnabledConfig } from "@config/proxy-enabled";
@@ -78,6 +80,10 @@ export async function applyRecommendedSettings() {
     await setKey("config_steam_patch", "true");
     await setKey("config_timeout_fix", "true");
     await setKey("config_block_net", "false");
+  }
+
+  if (channelClient.startsWith("hyg")) {
+    await setKey("config_steam_patch", "true");
   }
 
   if (channelClient.startsWith("hkrpg")) {
@@ -149,9 +155,11 @@ export async function createConfiguration({
     config,
   });
   const [D3D12] = await createD3D12({ locale, config, wine });
+  const [MFR] = await createMaxFrameRateConfig({ locale, config });
   const [MH] = await createMetalHUDConfig({ locale, config });
   const [R] = await createRetinaConfig({ locale, config });
   const [LC] = await createLeftCmdConfig({ locale, config });
+  const [GCF] = await createGameControllerFixConfig({ locale, config });
   const [GID] = await createGameInstallDirConfig({
     locale,
     config,
@@ -349,7 +357,7 @@ export async function createConfiguration({
                       {},
                       true
                     );
-                    await Neutralino.app.exit();
+                    await exit();
                   } else {
                     await Neutralino.os.showMessageBox(
                       "Uninstall Failed",
@@ -441,6 +449,8 @@ export async function createConfiguration({
                             <R />
                             <Divider />
                             <LC />
+                            <Divider />
+                            <GCF />
                           </VStack>
                         </Box>
                         <Box {...cardStyle}>
@@ -488,6 +498,7 @@ export async function createConfiguration({
                       <Box {...cardStyle} maxW="650px">
                         <VStack spacing="$4" alignItems="stretch">
                           <ChannelClientConfig />
+                          <MFR />
                           <Show when={supportsD3d12}>
                             <Divider />
                             <D3D12 />
@@ -656,9 +667,11 @@ export async function createInitialSetupConfiguration({
     config,
     supportsD3d12: () => selectedDistro().attributes.supportsD3d12 === true,
   });
+  const [MFR] = await createMaxFrameRateConfig({ locale, config });
   const [MH] = await createMetalHUDConfig({ locale, config });
   const [R] = await createRetinaConfig({ locale, config });
   const [LC] = await createLeftCmdConfig({ locale, config });
+  const [GCF] = await createGameControllerFixConfig({ locale, config });
   const [UL] = await createLocaleConfig({ locale, config });
   const [FO] = await createFPSUnlock({ locale, config });
   const [RS] = await createReShade({ locale, config });
@@ -698,6 +711,15 @@ export async function createInitialSetupConfiguration({
         <BN />
         <SP />
         <TF />
+      </>
+    );
+  } else if (channelClient.startsWith("hyg")) {
+    const [PO] = await createPatchOff({ locale, config });
+    const [SP] = await createSteamPatch({ locale, config });
+    GameConfigComponent = () => (
+      <>
+        <PO />
+        <SP />
       </>
     );
   } else if (channelClient.startsWith("hkrpg")) {
@@ -903,6 +925,8 @@ export async function createInitialSetupConfiguration({
                       <R />
                       <Divider />
                       <LC />
+                      <Divider />
+                      <GCF />
                     </VStack>
                   </Box>
                   <Box {...cardStyle}>
@@ -951,6 +975,7 @@ export async function createInitialSetupConfiguration({
                       <Box {...cardStyle} maxW="650px">
                         <VStack spacing="$4" alignItems="stretch">
                           <GameItems />
+                          <MFR />
                           <Show when={supportsD3d12}>
                             <Divider />
                             <D3D12 />
