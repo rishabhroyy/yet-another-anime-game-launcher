@@ -2,7 +2,15 @@ import { Aria2 } from "@aria2";
 import { CommonUpdateProgram } from "@common-update-ui";
 import { createConfiguration } from "@config";
 import { Locale } from "@locale";
-import { alert, fatal, humanFileSize, open, openDir, setKey } from "@utils";
+import {
+  alert,
+  fatal,
+  getKey,
+  humanFileSize,
+  open,
+  openDir,
+  setKey,
+} from "@utils";
 import {
   activateStorageNamespace,
   withStorageNamespace,
@@ -231,15 +239,22 @@ export async function createHoyoplayLauncher({
     );
     const { UI: ConfigurationUI, config } = await withStorageNamespace(
       spec.namespace,
-      async () =>
-        createConfiguration({
+      async () => {
+        // Upstream's PP apps turn the Steam fix on at first setup, which this
+        // launcher never runs; default it on unless the user has chosen.
+        if (spec.id === "pp")
+          await getKey("config_steam_patch").catch(() =>
+            setKey("config_steam_patch", "true")
+          );
+        return createConfiguration({
           wine: gameWine,
           locale,
           gameInstallDir: client.installDir,
           configForChannelClient: client.createConfig,
           sophon: client.sophon,
           onCheckUpdate,
-        })
+        });
+      }
     );
     // Upstream artwork's icon is the current event banner; the sidebar wants
     // the game's own icon.
