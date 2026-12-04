@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Upstream tag to build (e.g. a pre-release). Empty = latest release."
+        required: false
 
 concurrency:
   group: sync-upstream
@@ -23,6 +27,7 @@ jobs:
       tag_exists: ${{ steps.check.outputs.tag_exists }}
       release_exists: ${{ steps.check.outputs.release_exists }}
       upstream_tag: ${{ steps.check.outputs.upstream_tag }}
+      prerelease: ${{ steps.check.outputs.prerelease }}
     steps:
       - name: Check for new upstream release
         id: check
@@ -31,8 +36,15 @@ jobs:
         run: |
           set -euo pipefail
 
-          UPSTREAM_TAG=$(gh api "repos/$UPSTREAM_REPO/releases/latest" --jq .tag_name)
+          UPSTREAM_TAG="${{ inputs.tag }}"
+          if [ -n "$UPSTREAM_TAG" ]; then
+            PRERELEASE=$(gh api "repos/$UPSTREAM_REPO/releases/tags/$UPSTREAM_TAG" --jq .prerelease)
+          else
+            UPSTREAM_TAG=$(gh api "repos/$UPSTREAM_REPO/releases/latest" --jq .tag_name)
+            PRERELEASE=false
+          fi
           echo "upstream_tag=$UPSTREAM_TAG" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
           echo "Upstream latest release: $UPSTREAM_TAG"
 
           if [ -z "$UPSTREAM_TAG" ]; then
@@ -159,5 +171,6 @@ jobs:
         run: |
           gh release create "${{ needs.check.outputs.upstream_tag }}" \
             --title "v${{ needs.check.outputs.upstream_tag }}" \
+            ${{ needs.check.outputs.prerelease == 'true' && '--prerelease' || '' }} \
             Yaagl.OS.zip \
             Yaagl.CN.zip
