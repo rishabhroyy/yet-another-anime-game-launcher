@@ -44,7 +44,14 @@ import {
 export async function createApp() {
   await setKey("singleton", null);
 
-  const aria2_port = 6868;
+  // fork: the RPC can write any file, so require a per-launch secret and stay on
+  // loopback. The random port lets the OS and CN apps run side by side, since
+  // they can no longer share one aria2.
+  const aria2_port = 20000 + Math.floor(Math.random() * 25000);
+  const aria2_secret = Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    b => b.toString(16).padStart(2, "0")
+  ).join("");
   let closing = false;
 
   await Neutralino.events.on("windowClose", async () => {
@@ -69,8 +76,7 @@ export async function createApp() {
     "--no-conf",
     "--enable-rpc",
     `--rpc-listen-port=${aria2_port}`,
-    `--rpc-listen-all=true`,
-    `--rpc-allow-origin-all`,
+    `--rpc-secret=${aria2_secret}`,
     `--input-file`,
     `${aria2_session}`,
     `--save-session`,
@@ -91,7 +97,11 @@ export async function createApp() {
     return true;
   });
   const aria2 = await Promise.race([
-    createAria2Retry({ host: "127.0.0.1", port: aria2_port }),
+    createAria2Retry({
+      host: "127.0.0.1",
+      port: aria2_port,
+      secret: aria2_secret,
+    }),
     timeout(15000),
   ]).catch(() =>
     Promise.reject(

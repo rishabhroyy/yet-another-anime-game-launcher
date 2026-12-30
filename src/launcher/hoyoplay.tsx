@@ -247,6 +247,7 @@ export async function createHoyoplayLauncher({
             setKey("config_steam_patch", "true")
           );
         return createConfiguration({
+          aria2,
           wine: gameWine,
           locale,
           gameInstallDir: client.installDir,

@@ -4,14 +4,17 @@ import { log, sha256_16, wait, timeout } from "./utils";
 export async function createAria2({
   host,
   port,
+  secret,
 }: {
   host: string;
   port: number;
+  secret: string;
 }) {
   await wait(500); // FIXME:
   const rpc = new RPC.Client({
     host,
     port,
+    auth: { secret },
   });
   const version = await Promise.race([rpc.getVersion(), timeout(3000)]);
 
@@ -121,13 +124,15 @@ export type Aria2 = ReturnType<typeof createAria2> extends Promise<infer T>
 export async function createAria2Retry({
   host,
   port,
+  secret,
 }: {
   host: string;
   port: number;
+  secret: string;
 }): Promise<Aria2> {
   for (let i = 0; i < 30; i++) {
     try {
-      return await createAria2({ host, port });
+      return await createAria2({ host, port, secret });
     } catch (e) {
       await log("Fail to create aria2 rpc, retrying... " + e);
     }
