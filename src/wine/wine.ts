@@ -14,12 +14,14 @@ import {
 } from "@utils";
 import { dirname, join } from "path-browserify";
 import { WineDistribution } from "./distro";
+import { getX64Emulator } from "./crossarch";
 
 export async function createWine(options: {
   prefix: string;
   distro: WineDistribution;
 }) {
   const loaderBin = await getCorrectWineBinary();
+  let activeSyncEnv: Record<string, string> = {};
 
   async function cmd(command: string, args: string[]) {
     return await exec("cmd", [command, ...args]);
@@ -50,6 +52,12 @@ export async function createWine(options: {
     env?: { [key: string]: string },
     log_file: string | undefined = undefined
   ) {
+    if (env?.WINEMSYNC || env?.WINEESYNC) {
+      activeSyncEnv = {
+        ...(env.WINEESYNC ? { WINEESYNC: env.WINEESYNC } : {}),
+        ...(env.WINEMSYNC ? { WINEMSYNC: env.WINEMSYNC } : {}),
+      };
+    }
     return await unixExec2(
       program == "copy"
         ? [loaderBin, "cmd", "/c", program, ...args]
@@ -64,15 +72,23 @@ export async function createWine(options: {
   }
 
   async function waitUntilServerOff() {
-    return await unixExec2([join(dirname(loaderBin), "wineserver"), "-w"], {
-      ...getEnvironmentVariables(),
-    });
+    try {
+      return await unixExec2([join(dirname(loaderBin), "wineserver"), "-w"], {
+        ...getEnvironmentVariables(),
+      });
+    } finally {
+      activeSyncEnv = {};
+    }
   }
 
   async function killServer() {
-    return await unixExec2([join(dirname(loaderBin), "wineserver"), "-k"], {
-      ...getEnvironmentVariables(),
-    });
+    try {
+      return await unixExec2([join(dirname(loaderBin), "wineserver"), "-k"], {
+        ...getEnvironmentVariables(),
+      });
+    } finally {
+      activeSyncEnv = {};
+    }
   }
 
   function toWinePath(absPath: string) {
@@ -86,7 +102,13 @@ export async function createWine(options: {
     };
   }
 
-  async function openCmdWindow({ gameDir }: { gameDir: string }) {
+  async function openCmdWindow({
+    gameDir,
+    useActiveSyncEnv = false,
+  }: {
+    gameDir: string;
+    useActiveSyncEnv?: boolean;
+  }) {
     return await unixExec2(
       [
         `osascript`,
@@ -100,6 +122,7 @@ export async function createWine(options: {
           "script",
           `"${build([loaderBin, "cmd"], {
             ...getEnvironmentVariables(),
+            ...(useActiveSyncEnv ? activeSyncEnv : {}),
             WINEPATH: toWinePath(gameDir),
           })
             .replaceAll("\\", "\\\\")
@@ -126,7 +149,13 @@ export async function createWine(options: {
     retina: boolean;
     leftCmd: boolean;
     gameControllerFix?: boolean;
+    useCrossarch: boolean;
   }) {
+    const x64Emulator = options.distro.attributes.supportsCrossarch
+      ? `reg add "HKLM\\Software\\Microsoft\\Wow64\\amd64" /ve /t REG_SZ /d ${getX64Emulator(
+          props.useCrossarch
+        )} /f\n`
+      : "";
     const cmd = `@echo off
 cd "%~dp0"
 reg add "HKEY_CURRENT_USER\\Software\\Wine\\Mac Driver" /v RetinaMode /t REG_SZ /d ${
@@ -139,7 +168,7 @@ reg add "HKLM\\System\\CurrentControlSet\\Services\\winebus" /v DisableHidraw /t
       props.gameControllerFix ? 1 : 0
     } /f
 reg add "HKLM\\System\\CurrentControlSet\\Services\\winebus" /v "Enable SDL" /t REG_DWORD /d 1 /f
-`;
+${x64Emulator}`;
     await writeFile(resolve("winedrv_config.bat"), cmd);
     await exec(
       "cmd",

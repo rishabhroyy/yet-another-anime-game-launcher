@@ -121,6 +121,9 @@ export const ru_RU: typeof zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "Запуск с DX12 (рекомендуется macOS 27, не рекомендуется пользователям с 16ГБ ОЗУ или меньше)",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "Выполнять код x64 через Apple CrossArchitecture вместо FEX (только поддерживаемые версии Wine)",
   SETTING_LICENSES: "Лицензии",
 
   SETTING_ENABLE_HDR: "Включить HDR",
@@ -134,8 +137,7 @@ export const ru_RU: typeof zh_CN = {
   UPDATE_PROMPT_IGNORE: "Пропустить обновление",
   SETTING_CHECK_UPDATE: "Проверить обновления YAAGL",
   ALREADY_LATEST_VERSION: "Вы уже используете последнюю версию.",
-  D3DMETAL_LICENSE_TITLE:
-    "Лицензионное соглашение Game Porting Toolkit 4.0 beta 2",
+  D3DMETAL_LICENSE_TITLE: "Лицензионное соглашение Game Porting Toolkit {0}",
   D3DMETAL_LICENSE_LOADING: en.D3DMETAL_LICENSE_LOADING,
   D3DMETAL_LICENSE_ERROR: en.D3DMETAL_LICENSE_ERROR,
   D3DMETAL_LICENSE_RETRY: en.D3DMETAL_LICENSE_RETRY,
@@ -166,4 +168,19 @@ export const ru_RU: typeof zh_CN = {
     "Включите и введите частоту обновления монитора (например, 144 для 144Гц дисплея), если FPS ограничен ниже 60.",
   SETTING_GAME_CONTROLLER_FIX:
     "Исправление геймпада (может работать не со всеми контроллерами)",
+  SETTING_GAME_RUNNING_NOTICE:
+    "Игра сейчас запущена. Изменения настроек вступят в силу только после полного закрытия и повторного запуска игры. Некоторые действия недоступны, пока игра запущена.",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "Закрыть лаунчер?",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "Игра сейчас запущена. Если закрыть лаунчер сейчас, патчи игры не будут откачены до следующего запуска лаунчера. Вы уверены, что хотите закрыть его?",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "Сейчас выполняется операция. Закрытие лаунчера сейчас может оставить файлы в незавершённом состоянии. Вы уверены, что хотите закрыть его?",
+  SETTING_COPY_LOGS: "Копировать логи",
+  SETTING_COPY_LOGS_LAUNCHER: "Лаунчер",
+  SETTING_COPY_LOGS_GAME: "Игра",
+  SETTING_COPY_LOGS_SUCCESS: "Логи скопированы в буфер обмена",
+  SETTING_COPY_LOGS_SUCCESS_DESC:
+    "Скопировано: {0}. Нажмите ⌘V, чтобы вставить.",
+  SETTING_COPY_LOGS_EMPTY: "Файлы логов не найдены.",
+  SETTING_COPY_LOGS_FAILED: "Не удалось скопировать логи",
 };

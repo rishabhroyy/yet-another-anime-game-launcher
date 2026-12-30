@@ -119,6 +119,9 @@ export const th_TH: typeof zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "เรียกใช้ด้วย DX12 (แนะนำ macOS 27, ไม่แนะนำสำหรับผู้ใช้ที่มี RAM 16GB หรือน้อยกว่า)",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "เรียกใช้โค้ด x64 ด้วย Apple CrossArchitecture แทน FEX (เฉพาะ Wine เวอร์ชันที่รองรับ)",
   SETTING_LICENSES: en.SETTING_LICENSES, // TODO: Translate
   SETTING_ENABLE_HDR: "เปิดใช้ HDR",
 
@@ -131,8 +134,7 @@ export const th_TH: typeof zh_CN = {
   UPDATE_PROMPT_IGNORE: "ละเว้นการอัปเดต",
   SETTING_CHECK_UPDATE: "ตรวจสอบการอัปเดต YAAGL",
   ALREADY_LATEST_VERSION: "คุณใช้เวอร์ชันล่าสุดอยู่แล้ว",
-  D3DMETAL_LICENSE_TITLE:
-    "ข้อตกลงสิทธิ์การใช้งาน Game Porting Toolkit 4.0 beta 2",
+  D3DMETAL_LICENSE_TITLE: "ข้อตกลงสิทธิ์การใช้งาน Game Porting Toolkit {0}",
   D3DMETAL_LICENSE_LOADING: en.D3DMETAL_LICENSE_LOADING,
   D3DMETAL_LICENSE_ERROR: en.D3DMETAL_LICENSE_ERROR,
   D3DMETAL_LICENSE_RETRY: en.D3DMETAL_LICENSE_RETRY,
@@ -161,4 +163,18 @@ export const th_TH: typeof zh_CN = {
   SETTING_DXMT_MAX_FRAMERATE_DESC:
     "เปิดใช้งานและป้อนอัตรารีเฟรชของจอภาพ (เช่น 144 สำหรับหน้าจอ 144Hz) หาก FPS ของคุณถูกจำกัดไว้ต่ำกว่า 60",
   SETTING_GAME_CONTROLLER_FIX: "แก้ไขจอยเกม (อาจใช้ไม่ได้กับจอยเกมทุกรุ่น)",
+  SETTING_GAME_RUNNING_NOTICE:
+    "เกมกำลังทำงานอยู่ การเปลี่ยนแปลงการตั้งค่าจะมีผลหลังจากปิดเกมอย่างสมบูรณ์และเปิดเกมใหม่อีกครั้งเท่านั้น บางการดำเนินการไม่สามารถใช้งานได้ขณะเกมกำลังทำงาน",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "ปิดตัวเรียกใช้งานหรือไม่?",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "เกมกำลังทำงานอยู่ การปิดตัวเรียกใช้งานตอนนี้จะทำให้ไม่สามารถย้อนกลับแพตช์ของเกมได้จนกว่าจะเปิดตัวเรียกใช้งานครั้งถัดไป คุณแน่ใจหรือไม่ว่าต้องการปิด?",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "กำลังมีการดำเนินการอยู่ การปิดตัวเรียกใช้งานตอนนี้อาจทำให้ไฟล์อยู่ในสถานะที่ไม่สมบูรณ์ คุณแน่ใจหรือไม่ว่าต้องการปิด?",
+  SETTING_COPY_LOGS: "คัดลอกบันทึก",
+  SETTING_COPY_LOGS_LAUNCHER: "ตัวเปิด",
+  SETTING_COPY_LOGS_GAME: "เกม",
+  SETTING_COPY_LOGS_SUCCESS: "คัดลอกไฟล์บันทึกไปยังคลิปบอร์ดแล้ว",
+  SETTING_COPY_LOGS_SUCCESS_DESC: "คัดลอก {0} แล้ว กด ⌘V เพื่อวางและแชร์",
+  SETTING_COPY_LOGS_EMPTY: "ไม่พบไฟล์บันทึก",
+  SETTING_COPY_LOGS_FAILED: "ไม่สามารถคัดลอกไฟล์บันทึกได้",
 };

@@ -9,6 +9,7 @@ export interface WineDistributionAttributes {
   minimumMacOSVersion: string;
   renderBackend: "dxmt" | "d3dmetal";
   supportsD3d12: boolean;
+  supportsCrossarch: boolean;
   winePath: string; // Path to the wine directory inside the archive
 }
 
@@ -22,6 +23,21 @@ export interface WineDistribution {
 }
 
 const YAAGL_BUILTIN_WINE: WineDistribution[] = [
+  {
+    id: "wine-12-0-rc3-arm64-v0-8-0-alpha-1",
+    displayName: "Wine 12.0-rc3 ARM64 (Alpha)",
+    remoteUrl:
+      "https://github.com/yaagl/anime-game-wine/releases/download/wine-12-0-rc3-alpha1/wine-12-0-rc3-arm64-v0-8-0-alpha-1.tar.xz",
+    checksum:
+      "sha-256=81a013eb2bac72c5057af0f88727d2680c01c577a91b50a86701875de65b0413",
+    attributes: {
+      architecture: "arm64",
+      minimumMacOSVersion: "26.4.0",
+      renderBackend: "dxmt",
+      supportsCrossarch: true,
+      winePath: "wine",
+    },
+  },
   {
     id: "wine-11-22-alpha-1-arm64",
     displayName: "Wine 11.22 ARM64 (Alpha)",

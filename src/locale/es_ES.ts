@@ -119,6 +119,9 @@ export const es_ES: typeof zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "Ejecutar con DX12 (se recomienda macOS 27, no recomendado para usuarios con 16GB de RAM o menos)",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "Ejecutar código x64 con Apple CrossArchitecture en lugar de FEX (solo versiones de Wine compatibles)",
   SETTING_LICENSES: "Licencias",
 
   SETTING_ENABLE_HDR: "Activar HDR",
@@ -133,8 +136,7 @@ export const es_ES: typeof zh_CN = {
   UPDATE_PROMPT_IGNORE: "Ignorar actualización",
   SETTING_CHECK_UPDATE: "Buscar actualizaciones de YAAGL",
   ALREADY_LATEST_VERSION: "Ya estás utilizando la última versión.",
-  D3DMETAL_LICENSE_TITLE:
-    "Acuerdo de licencia de Game Porting Toolkit 4.0 beta 2",
+  D3DMETAL_LICENSE_TITLE: "Acuerdo de licencia de Game Porting Toolkit {0}",
   D3DMETAL_LICENSE_LOADING: en.D3DMETAL_LICENSE_LOADING,
   D3DMETAL_LICENSE_ERROR: en.D3DMETAL_LICENSE_ERROR,
   D3DMETAL_LICENSE_RETRY: en.D3DMETAL_LICENSE_RETRY,
@@ -166,4 +168,18 @@ export const es_ES: typeof zh_CN = {
     "Activa e introduce la tasa de refresco de tu monitor (p. ej., 144 para una pantalla de 144Hz) si tus FPS están limitados por debajo de 60.",
   SETTING_GAME_CONTROLLER_FIX:
     "Corrección de mando de juego (puede no funcionar con todos los mandos)",
+  SETTING_GAME_RUNNING_NOTICE:
+    "El juego se está ejecutando actualmente. Los cambios en la configuración solo surtirán efecto después de cerrar completamente el juego y volver a iniciarlo. Algunas acciones no están disponibles mientras el juego está en ejecución.",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "¿Cerrar el lanzador?",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "El juego se está ejecutando actualmente. Cerrar el lanzador ahora impedirá que los parches del juego se reviertan hasta la próxima vez que abras el lanzador. ¿Estás seguro de que quieres cerrarlo?",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "Hay una operación en curso. Cerrar el lanzador ahora podría dejar archivos en un estado incompleto. ¿Estás seguro de que quieres cerrarlo?",
+  SETTING_COPY_LOGS: "Copiar registros",
+  SETTING_COPY_LOGS_LAUNCHER: "Lanzador",
+  SETTING_COPY_LOGS_GAME: "Juego",
+  SETTING_COPY_LOGS_SUCCESS: "Registros copiados al portapapeles",
+  SETTING_COPY_LOGS_SUCCESS_DESC: "Se copió {0}. Pega con ⌘V para compartir.",
+  SETTING_COPY_LOGS_EMPTY: "No se encontraron archivos de registro.",
+  SETTING_COPY_LOGS_FAILED: "Error al copiar los registros",
 };

@@ -121,6 +121,9 @@ export const ko_KR: typeof zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "DX12로 실행 (macOS 27 권장, RAM 16GB 이하 사용자에게는 권장하지 않음)",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "x64 코드를 FEX 대신 Apple CrossArchitecture로 실행 (지원되는 Wine 버전 전용)",
   SETTING_LICENSES: en.SETTING_LICENSES, // TODO: Translate
   SETTING_ENABLE_HDR: "HDR 활성화",
 
@@ -133,7 +136,7 @@ export const ko_KR: typeof zh_CN = {
   UPDATE_PROMPT_IGNORE: "업데이트 무시",
   SETTING_CHECK_UPDATE: "YAAGL 업데이트 확인",
   ALREADY_LATEST_VERSION: "이미 최신 버전을 사용 중입니다.",
-  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit 4.0 beta 2 License 동의",
+  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit {0} License 동의",
   D3DMETAL_LICENSE_LOADING: "사용권 계약을 다운로드하고 검증하는 중…",
   D3DMETAL_LICENSE_ERROR:
     "사용권 계약을 불러오거나 검증할 수 없습니다. 설치는 시작되지 않았습니다.",
@@ -165,4 +168,19 @@ export const ko_KR: typeof zh_CN = {
     "FPS가 60 미만으로 제한되는 경우(예: 144Hz 모니터에서 48 FPS 고정), 이 옵션을 켜고 모니터의 주사율(예: 144)을 입력하세요.",
   SETTING_GAME_CONTROLLER_FIX:
     "게임 컨트롤러 오류 수정 (일부 컨트롤러에서는 작동하지 않을 수 있음)",
+  SETTING_GAME_RUNNING_NOTICE:
+    "게임이 현재 실행 중입니다. 설정 변경 사항은 게임을 완전히 종료한 후 다시 시작해야 적용됩니다. 게임이 실행 중인 동안 일부 작업은 사용할 수 없습니다.",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "런처를 닫으시겠습니까?",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "게임이 현재 실행 중입니다. 지금 런처를 닫으면 다음에 런처를 다시 열 때까지 게임 패치가 복원되지 않습니다. 정말 닫으시겠습니까?",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "현재 작업이 진행 중입니다. 지금 런처를 닫으면 파일이 불완전한 상태로 남을 수 있습니다. 정말 닫으시겠습니까?",
+  SETTING_COPY_LOGS: "로그 복사",
+  SETTING_COPY_LOGS_LAUNCHER: "런처",
+  SETTING_COPY_LOGS_GAME: "게임",
+  SETTING_COPY_LOGS_SUCCESS: "로그가 클립보드에 복사되었습니다",
+  SETTING_COPY_LOGS_SUCCESS_DESC:
+    "{0}이(가) 복사되었습니다. ⌘V로 붙여넣어 공유하세요.",
+  SETTING_COPY_LOGS_EMPTY: "로그 파일을 찾을 수 없습니다.",
+  SETTING_COPY_LOGS_FAILED: "로그 복사 실패",
 };

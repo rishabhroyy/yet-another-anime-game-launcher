@@ -122,6 +122,9 @@ export const ja_JP: typeof zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "DX12で実行（macOS 27を推奨、RAMが16GB以下のユーザーには非推奨）",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "x64コードをFEXの代わりにApple CrossArchitectureで実行（対応するWineバージョンのみ）",
   SETTING_LICENSES: "ライセンス",
   SETTING_ENABLE_HDR: "HDR有効",
 
@@ -135,7 +138,7 @@ export const ja_JP: typeof zh_CN = {
   UPDATE_PROMPT_IGNORE: "更新無視",
   SETTING_CHECK_UPDATE: "YAAGL更新を確認する",
   ALREADY_LATEST_VERSION: "既に最新バージョンを使用しています。",
-  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit 4.0 beta 2 使用許諾契約",
+  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit {0} 使用許諾契約",
   D3DMETAL_LICENSE_LOADING: en.D3DMETAL_LICENSE_LOADING,
   D3DMETAL_LICENSE_ERROR: en.D3DMETAL_LICENSE_ERROR,
   D3DMETAL_LICENSE_RETRY: en.D3DMETAL_LICENSE_RETRY,
@@ -166,4 +169,19 @@ export const ja_JP: typeof zh_CN = {
     "FPSが60未満に制限される場合（144Hzモニターで48FPSになるなど）、有効にしてモニターのリフレッシュレート（例：144）を入力してください。",
   SETTING_GAME_CONTROLLER_FIX:
     "ゲームコントローラーの修正（すべてのコントローラーで動作するとは限りません）",
+  SETTING_GAME_RUNNING_NOTICE:
+    "ゲームは現在実行中です。設定の変更は、ゲームを完全に終了して再起動した後にのみ反映されます。ゲームの実行中は一部の操作を利用できません。",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "ランチャーを閉じますか？",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "ゲームは現在実行中です。今ランチャーを閉じると、次回ランチャーを起動するまでゲームパッチが復元されません。本当に閉じますか？",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "現在処理を実行中です。今ランチャーを閉じると、ファイルが不完全な状態になる可能性があります。本当に閉じますか？",
+  SETTING_COPY_LOGS: "ログをコピー",
+  SETTING_COPY_LOGS_LAUNCHER: "ランチャー",
+  SETTING_COPY_LOGS_GAME: "ゲーム",
+  SETTING_COPY_LOGS_SUCCESS: "ログをクリップボードにコピーしました",
+  SETTING_COPY_LOGS_SUCCESS_DESC:
+    "{0} をコピーしました。⌘V で貼り付けて共有できます。",
+  SETTING_COPY_LOGS_EMPTY: "ログファイルが見つかりません。",
+  SETTING_COPY_LOGS_FAILED: "ログのコピーに失敗しました",
 };

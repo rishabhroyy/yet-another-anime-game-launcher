@@ -115,6 +115,9 @@ export const zh_CN = {
   SETTING_D3D12: "DirectX 12 (D3DMetal)",
   SETTING_D3D12_RUN:
     "使用 DX12 运行（建议使用 macOS 27，不建议 RAM 为 16GB 或更少的用户使用）",
+  SETTING_CROSSARCH: "Apple CrossArchitecture",
+  SETTING_CROSSARCH_RUN:
+    "使用 Apple CrossArchitecture 代替 FEX 运行 x64 代码（仅限受支持的 Wine 版本）",
   SETTING_LICENSES: "Licenses", // TODO: Translate
   SETTING_ENABLE_HDR: "启用 HDR",
 
@@ -128,7 +131,7 @@ export const zh_CN = {
   UPDATE_PROMPT_IGNORE: "忽略此更新",
   SETTING_CHECK_UPDATE: "检查 YAAGL 更新",
   ALREADY_LATEST_VERSION: "您已在使用最新版本。",
-  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit 4.0 beta 2 许可协议",
+  D3DMETAL_LICENSE_TITLE: "Game Porting Toolkit {0} 许可协议",
   D3DMETAL_LICENSE_LOADING: "正在获取并验证许可协议…",
   D3DMETAL_LICENSE_ERROR: "无法获取或验证许可协议。安装尚未开始。",
   D3DMETAL_LICENSE_RETRY: "重试",
@@ -156,4 +159,18 @@ export const zh_CN = {
   SETTING_DXMT_MAX_FRAMERATE_DESC:
     "如果高刷屏幕下帧率受限（如 144Hz 屏幕被锁 48 FPS），请启用并输入您的显示器刷新率（例如 144）。",
   SETTING_GAME_CONTROLLER_FIX: "游戏手柄修复（可能不适用于所有手柄）",
+  SETTING_GAME_RUNNING_NOTICE:
+    "游戏正在运行中。对设置的更改仅在游戏完全关闭并重新启动后生效。游戏运行期间部分操作不可用。",
+  CLOSE_LAUNCHER_CONFIRM_TITLE: "关闭启动器？",
+  CLOSE_LAUNCHER_GAME_RUNNING_DESC:
+    "游戏正在运行中。现在关闭启动器将导致游戏补丁无法还原，直到下次打开启动器为止。确定要关闭吗？",
+  CLOSE_LAUNCHER_BUSY_DESC:
+    "当前有操作正在进行中。现在关闭启动器可能导致文件处于不完整状态。确定要关闭吗？",
+  SETTING_COPY_LOGS: "复制日志",
+  SETTING_COPY_LOGS_LAUNCHER: "启动器",
+  SETTING_COPY_LOGS_GAME: "游戏",
+  SETTING_COPY_LOGS_SUCCESS: "已将日志文件复制到剪贴板",
+  SETTING_COPY_LOGS_SUCCESS_DESC: "已复制 {0}。按 ⌘V 粘贴分享。",
+  SETTING_COPY_LOGS_EMPTY: "未找到日志文件。",
+  SETTING_COPY_LOGS_FAILED: "复制日志文件失败",
 };
